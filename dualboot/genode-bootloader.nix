@@ -43,9 +43,9 @@
   boot.initrd = {
     systemd.enable = true;
     services.lvm.enable = config.boot.initrd.systemd.enable;
-    luks.fido2Support = false;
-    luks.devices."crypted_nixos" = {
-      crypttabExtraOpts = [ "fido2-device=auto" ];
-    };
+    #luks.fido2Support = false;
+    #luks.devices."crypted_nixos" = {
+    #  crypttabExtraOpts = [ "fido2-device=auto" ];
+    #};
   };
 }

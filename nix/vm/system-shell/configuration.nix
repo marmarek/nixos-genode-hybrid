@@ -8,13 +8,16 @@
   imports = [
     ./hardware-configuration.nix
     ../../../dualboot/genode-bootloader.nix  ## we need legacy boot
-    "${toString modulesPath}/virtualisation/vmware-image.nix"
+    ../../../vbox/no-kvm.nix
+    "${toString modulesPath}/virtualisation/disk-image.nix"
 
     ../../shared/default.nix
     ../../shared/login/autologin-tty.nix
     ../../shared/vboxsf.nix
   ];
 
+  image.format = "raw";
+  image.efiSupport = false;
   networking.hostName = "system-shell";
 
   fileSystems."/genode" = {
