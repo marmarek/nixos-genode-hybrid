@@ -3,17 +3,25 @@
 # https://search.nixos.org/options and in the NixOS manual (`nixos-help`).
 
 { config, lib, pkgs, modulesPath, ... }:
-
 {
   imports = [
     ./hardware-configuration.nix
     ../../../dualboot/genode-bootloader.nix  ## we need legacy boot
-    ../../../vbox/no-kvm.nix
     "${toString modulesPath}/virtualisation/disk-image.nix"
 
     ../../shared/default.nix
     ../../shared/login/autologin-tty.nix
     ../../shared/vboxsf.nix
+  ];
+
+  nixpkgs.overlays = [
+    (final: prev:
+      let
+        runInLinuxVMNoKVM = drv: prev.lib.overrideDerivation (prev.vmTools.runInLinuxVM drv) (_: { requiredSystemFeatures = []; });
+      in
+      {
+          vmTools = prev.vmTools // { runInLinuxVM = runInLinuxVMNoKVM; };
+      })
   ];
 
   image.format = "raw";
